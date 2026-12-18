@@ -85,3 +85,24 @@ out of. Two fixes (15 Dec) make it fit:
    GPU use is about 6.5 GB while loading, and about 8.5 GB while running.
 
 bfloat16 is kept on purpose: float16 uses the same memory, and Gemma-2 can overflow in float16.
+
+## Output files (`outputs_p2b/`)
+
+| File | Contents |
+|---|---|
+| `dallas_austin_graph.pt` | The full attribution graph |
+| `1_graph_scores.csv` | Active features, features per token, replacement and completeness scores |
+| `2_attribution_graph_static.png` | Static picture of the pruned graph, Texas features in red |
+| `3_interventions.*` | Intervention table and bar chart for the Dallas prompt |
+| `4_E3_logit_difference.csv` | The proposal's E3 metric with bootstrap CI and Wilcoxon test |
+| `4_E3_summary.csv`, `4_E3_prompts.csv`, `4_E3_flip_rate.png` | Flip rates, per-prompt results and figure |
+
+## Limitations
+
+- **Smaller E3 than planned.** The proposal planned 80 prompts, each with its own graph. One graph
+  takes about 5 minutes on a free T4, so this version uses 20 prompts and reuses the Dallas and
+  Oakland features, moved to each prompt's city position.
+- **Borrowed labels.** The Texas and California feature groups come from Neuronpedia's annotated
+  graphs (the library's official tutorial), not from our own labelling.
+- **Narrow test.** The prompts are close rewordings of one fact, interventions freeze attention by
+  default, and Gemma-2-2B is one small model.
