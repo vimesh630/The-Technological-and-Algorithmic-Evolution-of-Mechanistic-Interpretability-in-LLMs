@@ -34,3 +34,36 @@ and 6 (the graph) can be skipped; sections 3 and 4 do not need them.
 The interactive viewer (cell 6) is not saved in the notebook, because it made the file 78 MB. To get
 a graph picture for the report, take a screenshot of the viewer and save it as
 `outputs_p2b/2_attribution_graph.png`, or use the static figure cell 11 draws.
+
+## Results (Colab T4 run)
+
+**1. Attribution graph.** The Dallas prompt (11 tokens) has 9,160 active features, about 833 per
+token; 8,192 were kept in the graph. Replacement score **0.717**, completeness score **0.925**
+(`1_graph_scores.csv`).
+
+**3. Interventions on the Dallas prompt** (`3_interventions.*`):
+
+| Experiment | Top answer | P(Austin) | P(Sacramento) |
+|---|---|---|---|
+| Baseline | Austin | 0.423 | 0.005 |
+| Texas features x 0 (ablate) | Austin | 0.169 | 0.038 |
+| Texas features x -2 | "the" | 0.000 | 0.032 |
+| Texas x -2, California x +2 (swap) | **Sacramento** | 0.000 | 0.366 |
+| Control: size-matched features x -2 | Austin | 0.414 | 0.002 |
+
+Suppressing the Texas features removes " Austin", and swapping in California features makes the
+model answer " Sacramento". The size-matched control barely changes the answer, so the effect is
+specific to the Texas features.
+
+**4. E3, reduced** (`4_E3_*`): 20 prompts kept (2 Lubbock prompts dropped because the model did not
+answer " Austin").
+
+| Condition | Flips to Sacramento | Flip rate (exact 95% CI) |
+|---|---|---|
+| Swap (Texas x -2, California x +2) | 20/20 | 1.00 (0.83 to 1.00) |
+| Control (size-matched x -2) | 0/20 | 0.00 (0.00 to 0.17) |
+
+The proposal's metric, the change in logit(Austin) - logit(Sacramento): mean -10.33 for the Texas
+features against +0.13 for the control, a paired difference of -10.46 (bootstrap 95% CI -12.42 to
+-8.71). The Texas features gave the bigger drop on 20/20 prompts (Wilcoxon p < 0.001). The fall in
+P(Austin) was 0.325 for the swap and 0.007 for the control (paired Wilcoxon p = 1.9e-06).
