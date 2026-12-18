@@ -67,3 +67,21 @@ The proposal's metric, the change in logit(Austin) - logit(Sacramento): mean -10
 features against +0.13 for the control, a paired difference of -10.46 (bootstrap 95% CI -12.42 to
 -8.71). The Texas features gave the bigger drop on 20/20 prompts (Wilcoxon p < 0.001). The fall in
 P(Austin) was 0.325 for the swap and 0.007 for the control (paired Wilcoxon p = 1.9e-06).
+
+## Versions and memory fixes
+
+- circuit-tracer: `https://github.com/decoderesearch/circuit-tracer`, pinned to commit
+  `61bb62fea3e1af47cb1a723a12057199ab1e7063`
+- Model: `google/gemma-2-2b` in bfloat16, with Gemma Scope transcoders
+- PyTorch, transformers and transformer-lens: the Colab defaults at run time
+
+Free Colab has about 12 GB of system RAM and a 15 GB T4, which the first version of the notebook ran
+out of. Two fixes (15 Dec) make it fit:
+
+1. The Hugging Face weights are loaded once, the TransformerLens model is built from them, and the
+   Hugging Face copy is deleted before the model moves to the GPU. Peak system RAM is about 6 GB.
+2. transformer-lens 3.x copies every weight to float32 while loading (about 10.5 GB). The notebook
+   skips that copy when no weight processing is asked for, which leaves the weights unchanged. Peak
+   GPU use is about 6.5 GB while loading, and about 8.5 GB while running.
+
+bfloat16 is kept on purpose: float16 uses the same memory, and Gemma-2 can overflow in float16.
