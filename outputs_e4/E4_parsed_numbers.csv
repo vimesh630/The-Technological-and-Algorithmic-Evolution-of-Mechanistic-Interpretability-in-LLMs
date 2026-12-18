@@ -1,0 +1,67 @@
+name,value,notebook,cell
+P1 AlexNet top-1 accuracy (50 Imagenette images),0.6,Prototype1_final_v2.ipynb,14
+E1 Integrated gradients (2017): mean relative P(true class),0.418,Prototype1_final_v2.ipynb,17
+E1 Integrated gradients (2017): beats random,22/30,Prototype1_final_v2.ipynb,17
+E1 Integrated gradients (2017): Wilcoxon p vs random,0.011,Prototype1_final_v2.ipynb,17
+E1 Guided backprop (2015): mean relative P(true class),0.516,Prototype1_final_v2.ipynb,17
+E1 Guided backprop (2015): beats random,15/30,Prototype1_final_v2.ipynb,17
+E1 Guided backprop (2015): Wilcoxon p vs random,0.685,Prototype1_final_v2.ipynb,17
+E1 Saliency (2014): mean relative P(true class),0.528,Prototype1_final_v2.ipynb,17
+E1 Saliency (2014): beats random,17/30,Prototype1_final_v2.ipynb,17
+E1 Saliency (2014): Wilcoxon p vs random,0.328,Prototype1_final_v2.ipynb,17
+E1 Occlusion (2014): mean relative P(true class),0.542,Prototype1_final_v2.ipynb,17
+E1 Occlusion (2014): beats random,16/30,Prototype1_final_v2.ipynb,17
+E1 Occlusion (2014): Wilcoxon p vs random,1.0,Prototype1_final_v2.ipynb,17
+E1 Random order (baseline): mean relative P(true class),0.559,Prototype1_final_v2.ipynb,17
+E1 Deconvnet (2014): mean relative P(true class),0.63,Prototype1_final_v2.ipynb,17
+E1 Deconvnet (2014): beats random,13/30,Prototype1_final_v2.ipynb,17
+E1 Deconvnet (2014): Wilcoxon p vs random,0.191,Prototype1_final_v2.ipynb,17
+E1 Friedman p (do the 5 methods differ?),1.1e-06,Prototype1_final_v2.ipynb,17
+E1 images used (correctly classified),30,Prototype1_final_v2.ipynb,17
+"E2 Saliency (2014): Spearman to trained map, randomised down to classifier.6",0.45,Prototype1_final_v2.ipynb,18
+"E2 Saliency (2014): Spearman to trained map, randomised down to features.0",0.27,Prototype1_final_v2.ipynb,18
+"E2 Deconvnet (2014): Spearman to trained map, randomised down to classifier.6",0.99,Prototype1_final_v2.ipynb,18
+"E2 Deconvnet (2014): Spearman to trained map, randomised down to features.0",0.27,Prototype1_final_v2.ipynb,18
+"E2 Guided backprop (2015): Spearman to trained map, randomised down to classifier.6",0.99,Prototype1_final_v2.ipynb,18
+"E2 Guided backprop (2015): Spearman to trained map, randomised down to features.0",0.38,Prototype1_final_v2.ipynb,18
+"E2 Integrated gradients (2017): Spearman to trained map, randomised down to classifier.6",0.63,Prototype1_final_v2.ipynb,18
+"E2 Integrated gradients (2017): Spearman to trained map, randomised down to features.0",0.53,Prototype1_final_v2.ipynb,18
+"E2 Occlusion (2014): Spearman to trained map, randomised down to classifier.6",0.19,Prototype1_final_v2.ipynb,18
+"E2 Occlusion (2014): Spearman to trained map, randomised down to features.0",0.09,Prototype1_final_v2.ipynb,18
+2a SAE mean L0,86.004,Prototype2a_final.ipynb,4
+2a SAE mean var_explained,0.874,Prototype2a_final.ipynb,4
+2a SAE mean loss_recovered,0.99,Prototype2a_final.ipynb,4
+2a always-on features filtered,11,Prototype2a_final.ipynb,6
+2a steering feature,7272,Prototype2a_final.ipynb,8
+2a steering strengths tried (fraction of residual norm),"[0.0, 0.25, 0.5, 1.0]",Prototype2a_final.ipynb,8
+2b graph replacement score,0.717,Prototype2b_final_v2.ipynb,4
+2b graph completeness score,0.925,Prototype2b_final_v2.ipynb,4
+2b graph attribution time (s),244.05,Prototype2b_final_v2.ipynb,4
+"2b single prompt, Baseline: P(Austin)",0.423,Prototype2b_final_v2.ipynb,9
+"2b single prompt, Texas features x 0 (ablate): P(Austin)",0.169,Prototype2b_final_v2.ipynb,9
+"2b single prompt, Texas features x -2: P(Austin)",0.0,Prototype2b_final_v2.ipynb,9
+"2b single prompt, Texas x -2, California x +2 (swap): P(Austin)",0.0,Prototype2b_final_v2.ipynb,9
+"2b single prompt, Control: size-matched features x -2: P(Austin)",0.414,Prototype2b_final_v2.ipynb,9
+E3 swap flips,20/20,Prototype2b_final_v2.ipynb,13
+E3 control flips,0/20,Prototype2b_final_v2.ipynb,13
+E3 logit difference: n_prompts,20.0,Prototype2b_final_v2.ipynb,13
+E3 logit difference: mean_base_logit_diff,3.9,Prototype2b_final_v2.ipynb,13
+E3 logit difference: mean_change_texas,-10.334,Prototype2b_final_v2.ipynb,13
+E3 logit difference: mean_change_control,0.125,Prototype2b_final_v2.ipynb,13
+E3 logit difference: paired_difference,-10.459,Prototype2b_final_v2.ipynb,13
+E3 logit difference: ci95_low,-12.416,Prototype2b_final_v2.ipynb,13
+E3 logit difference: ci95_high,-8.712,Prototype2b_final_v2.ipynb,13
+E3 logit difference: texas_bigger_drop,20/20,Prototype2b_final_v2.ipynb,13
+"E3 paired Wilcoxon p (P(Austin), swap vs control)",1.9e-06,Prototype2b_final_v2.ipynb,13
+E3 prompts kept,20,Prototype2b_final_v2.ipynb,13
+E3 prompts dropped (model did not answer Austin),2,Prototype2b_final_v2.ipynb,13
+Run time P1: Set-up and model load (s),34.5,Prototype1_final_v2.ipynb,executionInfo
+Run time P1: Feature visualisation (InceptionV1) (s),303.1,Prototype1_final_v2.ipynb,executionInfo
+Run time P1: Attribution maps (s),37.6,Prototype1_final_v2.ipynb,executionInfo
+Run time P1: Evaluation: E1 + E2 (s),232.3,Prototype1_final_v2.ipynb,executionInfo
+Run time P2a: Set-up and model load (s),255.7,Prototype2a_final.ipynb,executionInfo
+Run time P2a: SAE features and labels (s),9.0,Prototype2a_final.ipynb,executionInfo
+Run time P2a: Evaluation: steering (s),40.1,Prototype2a_final.ipynb,executionInfo
+Run time P2b: Set-up and model load (s),371.8,Prototype2b_final_v2.ipynb,executionInfo
+Run time P2b: Attribution graph (1 prompt) (s),329.5,Prototype2b_final_v2.ipynb,executionInfo
+Run time P2b: Evaluation: interventions + E3 (s),61.8,Prototype2b_final_v2.ipynb,executionInfo
