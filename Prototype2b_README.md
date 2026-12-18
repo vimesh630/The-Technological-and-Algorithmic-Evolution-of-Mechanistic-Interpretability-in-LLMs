@@ -18,3 +18,19 @@ Reproduces **circuit tracing** (Ameisen et al., 2025) and the two-hop reasoning 
 
 Based on the library's official notebooks `demos/attribute_demo.ipynb` and
 `demos/circuit_tracing_tutorial.ipynb`.
+
+## How to run
+
+1. Accept the Gemma licence at https://huggingface.co/google/gemma-2-2b and have a Hugging Face read token ready.
+2. Open the notebook in Google Colab.
+3. Runtime > Change runtime type > **T4 GPU**.
+4. Runtime > **Run all**, and log in to Hugging Face when the first cell asks.
+5. Results are written to `outputs_p2b/`. That folder is not committed; Run all makes it again.
+
+Run all takes about 12 to 15 minutes on a free T4: loading the model about 3 to 5 minutes, the
+attribution graph about 5 minutes, and the E3 cell about 1 to 3 minutes. If time is short, cells 4
+and 6 (the graph) can be skipped; sections 3 and 4 do not need them.
+
+The interactive viewer (cell 6) is not saved in the notebook, because it made the file 78 MB. To get
+a graph picture for the report, take a screenshot of the viewer and save it as
+`outputs_p2b/2_attribution_graph.png`, or use the static figure cell 11 draws.
